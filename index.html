@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bolna · Voice Flow Debugger (Static Prototype)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-root">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-mark">BV</div>
+        <div class="logo-text">
+          <div class="logo-title">BOLNA</div>
+          <div class="logo-subtitle">Voice Flow Debugger</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Workspace</div>
+        <nav class="sidebar-nav">
+          <button class="sidebar-nav-item active" data-view="debugger">Flow Debugger</button>
+          <button class="sidebar-nav-item" data-view="tests">Test Suites</button>
+          <button class="sidebar-nav-item" data-view="metrics">Diagnostics</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Flows</div>
+        <div class="flow-list" id="flow-list"></div>
+        <button class="primary-button full-width" id="toggle-import">
+          + Import JSON flow
+        </button>
+        <div class="import-panel hidden" id="import-panel">
+          <textarea
+            class="import-textarea"
+            id="import-text"
+            placeholder="Paste Bolna-style agent JSON here..."
+            rows="6"
+          ></textarea>
+          <button class="secondary-button full-width" id="import-btn">
+            Parse & Load
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        Static prototype · No backend · Built to demonstrate Founder&apos;s Office thinking for Bolna.
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <div class="topbar-title" id="flow-title">Flow title</div>
+          <div class="topbar-subtitle" id="flow-subtitle">
+            Subtitle
+          </div>
+        </div>
+        <div class="topbar-tags">
+          <span class="chip chip-outline" id="flow-language">Multi-language</span>
+          <span class="chip chip-outline" id="flow-vertical">Vertical</span>
+          <span class="chip chip-solid">Static Concept · GitHub Deployable</span>
+        </div>
+      </header>
+
+      <section class="content-layout" id="view-debugger">
+        <section class="panel flow-canvas">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Conversation Map</div>
+              <div class="panel-subtitle">
+                Visual overview of your agent&apos;s call flow. Click a node to inspect prompts, branches and fallbacks.
+              </div>
+            </div>
+            <div class="panel-actions">
+              <span class="chip" id="flow-metrics-badge">0 nodes · 0 edges</span>
+            </div>
+          </div>
+          <div class="flow-grid" id="flow-grid"></div>
+        </section>
+
+        <section class="right-column">
+          <section class="panel node-details">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Node Inspector</div>
+                <div class="panel-subtitle">
+                  Fine-tune prompts, expectations and guardrails for this step of the conversation.
+                </div>
+              </div>
+            </div>
+            <div class="panel-body scroll-y" id="node-details-body">
+              <!-- filled by JS -->
+            </div>
+          </section>
+
+          <section class="panel simulation-panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Inline Call Simulation</div>
+                <div class="panel-subtitle">
+                  Dry-run the flow as if you were the caller. Great for quickly spotting broken branches.
+                </div>
+              </div>
+              <button class="secondary-button" id="sim-reset">Reset conversation</button>
+            </div>
+            <div class="panel-body simulation-body">
+              <div class="simulation-current">
+                <div class="field-group">
+                  <label class="field-label">Agent prompt</label>
+                  <div class="bubble bubble-agent" id="sim-agent">
+                    Select a node to start simulation.
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Your response (simulated caller)</label>
+                  <textarea
+                    class="field-textarea"
+                    rows="3"
+                    id="sim-input"
+                    placeholder="Type how a candidate / customer might respond in Hinglish, Hindi, English..."
+                  ></textarea>
+                </div>
+                <button class="primary-button full-width" id="sim-send">
+                  Send & advance
+                </button>
+              </div>
+              <div class="simulation-history">
+                <div class="field-label">Conversation trace</div>
+                <div class="history-list" id="history-list">
+                  <div class="history-empty">No turns yet. Type a response to start simulating.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <section class="content-layout hidden" id="view-tests">
+        <section class="panel tests-panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Scenario Test Suites</div>
+              <div class="panel-subtitle">
+                Capture India-specific failure modes before production: accents, silence, barge-ins, and more.
+              </div>
+            </div>
+          </div>
+          <div class="panel-body scroll-y" id="suite-list">
+            <!-- suites filled by JS -->
+          </div>
+        </section>
+      </section>
+
+      <section class="content-layout hidden" id="view-metrics">
+        <section class="panel metrics-panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Diagnostics & Readiness</div>
+              <div class="panel-subtitle">
+                High-level view of how production-ready this flow is, before you send a single live call.
+              </div>
+            </div>
+          </div>
+          <div class="panel-body metrics-grid" id="metrics-grid">
+            <!-- metrics filled by JS -->
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
